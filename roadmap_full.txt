@@ -1,0 +1,138 @@
+# BookBank Rights Platform - Full Roadmap
+# Date: 2026-03-09
+
+Overview
+- This roadmap covers Phase 1 (MVP) plus Phase 2 and Extensions.
+- CloudPUB is the source system; data is fetched via your API with token auth.
+
+Phase 1 - MVP (Build First)
+1. Scope and Roles
+- Define roles: Admin, Publisher, Literary Agent, Normal User.
+- Literary Agent can manage titles across multiple publishers.
+- Access matrix for each role (view/edit/approve/communicate).
+
+2. Master Data (Standards)
+- Nielsen/ONIX-aligned Genre and Age Group lists (fixed, no user-defined).
+- Master lists stored in database and used across all forms and filters.
+
+3. Data Model and Permissions
+- Core entities: Title, Publisher, Agent, Rights, Agreement, Enquiry, Message.
+- Allocation visibility: normal users can see allocated rights but not sold-to or terms.
+
+4. Admin Panel for Publishers
+- Publisher/Lit Agent catalog view.
+- Add/edit titles one-by-one.
+- Bulk import from Excel/ONIX.
+- Master Title: pick data from Amazon/Google via CloudPUB API.
+
+5. Rights Creation
+- Add Grant Availability field.
+- Rights attributes: Language, Territory, Type of Rights, Genre, Age Group.
+- Validation to prevent free-text in standardized fields.
+
+6. Search and Filters
+- Search by language availability, territory, genre, type of rights, grant availability.
+- Results list supports multi-select for enquiries.
+
+7. File Uploads
+- Sample PDF per book.
+- Agreement sample upload.
+- Storage limits and file validation.
+
+8. Enquiry Workflow
+- Normal users can multi-select titles and send one enquiry email.
+- Unique Enquiry ID per book communication.
+- Email from platform address, to publisher, CC to enquirer.
+
+9. Communication Threading
+- Capture email thread using Enquiry ID and attach to chat timeline.
+- Per-title communication window showing current and past messages.
+
+10. Dashboard (Phase 1 Metrics)
+- Enquiries received, in progress, awaiting response.
+- Enquiries sent awaiting response.
+- Deals closed (purchased / sold).
+- Total titles on platform.
+- Enquiries awaiting my response (with drill-down).
+- Enquiries responded but awaiting buyer response.
+
+11. Reminders and Lead Status
+- Reminder option for pending enquiries.
+- Lead status update workflow.
+
+12. Catalogue PDF (1 Page)
+- Publisher/Lit Agent can create a 1-page catalog PDF per title or selection.
+- Define fixed image sizes for cover and other images.
+
+13. SaaS Signup
+- Email signup with OTP verification.
+- Subdomain for pay/sign-up flows (minimal viable).
+
+14. Multilingual and Discovery
+- Multilingual UI foundation.
+- Featured titles, new titles, and categories showcased properly.
+
+15. QA + Launch
+- Role-based testing, file upload tests, enquiry/email tests.
+- Soft launch with monitoring.
+
+Phase 2 - Complex Rights Logic
+1. Territory and Language Exclusivity
+- If India right is available excluding Bangalore, Bangalore cannot be assigned.
+- If Tamil rights are granted for WORLD territory, no other Tamil rights can be granted.
+- Display as "All languages except Tamil" when applicable.
+
+2. Rights Lifecycle Views
+- Publisher who acquired title rights can view acquired rights and assign to team stages.
+- Publisher who sold title rights can view stage status (if allowed).
+
+3. Translators and Leads
+- Contact translators from within the software.
+- Create and manage lead contacts.
+
+4. Campaigns
+- Send communication to selected leads about new titles based on prior interest.
+
+5. Excel Import for Rights
+- Bulk rights import with validation.
+
+6. Monetization
+- Paid featured listings / priority display by context.
+
+7. Plan Limits
+- Show total titles for publishers, plan limits, and current usage.
+
+Extensions / Future Enhancements
+- Advanced analytics and conversion funnels.
+- SLA tracking and escalations for enquiries.
+- AI-assisted title enrichment (optional).
+- Integration with additional content sources.
+
+Suggested Delivery Plan (High Level)
+Sprint 1
+- Master data setup (Genre, Age Group), core models, role matrix.
+
+Sprint 2
+- Admin panel basics, title CRUD, CloudPUB integration for title data.
+
+Sprint 3
+- Rights creation, search filters, visibility rules.
+
+Sprint 4
+- Enquiry workflow, email sending, unique Enquiry IDs.
+
+Sprint 5
+- Communication thread capture, per-title communication window.
+
+Sprint 6
+- Dashboard metrics, reminders, lead status updates.
+
+Sprint 7
+- Catalogue PDF generation, image sizing constraints.
+
+Sprint 8
+- SaaS signup (OTP), multilingual foundation, featured/new/category views.
+
+Notes
+- Phase 2 starts after Phase 1 stabilization.
+- Nielsen/ONIX lists should be locked in DB and used as enums in UI.
